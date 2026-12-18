@@ -1,0 +1,51 @@
++ cd fla-fix
++ PYTHONPATH=/workspace/fla-fix
++ python /workspace/wall_forward_repro.py
+Detected NVIDIA Hopper (sm90) with Triton 3.5.1. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+torch 2.9.1+cu128 | GPU NVIDIA H100 80GB HBM3 | fla 0.6.2
+
+shape B=2 T=512 H=4 K=V=64; error = max |kernel - float64 reference|
+BT=64 BS=32 float32  all channels g=-0.5                  err   0.00215  max|ref|   3.67  ok
+BT=64 BS=32 float32  all channels g=-1.0                  err   0.00214  max|ref|   3.67  ok
+BT=64 BS=32 float32  all channels g=-1.5                  err   0.00216  max|ref|   3.67  ok
+BT=64 BS=32 float32  all channels g=-2.0                  err   0.00215  max|ref|   3.67  ok
+BT=64 BS=32 float32  all channels g=-4.0                  err   0.00194  max|ref|   3.67  ok
+BT=64 BS=32 float32  4 of 64 channels g=-3, rest -0.01    err   0.00255  max|ref|   3.67  ok
+BT=64 BS=32 float32  g = logsigmoid(2*randn - 1)          err   0.00214  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 all channels g=-0.5                  err   0.00926  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 all channels g=-1.0                  err   0.00941  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 all channels g=-1.5                  err    0.0129  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 all channels g=-2.0                  err    0.0088  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 all channels g=-4.0                  err    0.0113  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 4 of 64 channels g=-3, rest -0.01    err    0.0113  max|ref|   3.67  ok
+BT=64 BS=32 bfloat16 g = logsigmoid(2*randn - 1)          err    0.0126  max|ref|   3.67  ok
+BT=64 BS=64 float32  all channels g=-0.5                  err   0.00215  max|ref|   3.67  ok
+BT=64 BS=64 float32  all channels g=-1.0                  err   0.00214  max|ref|   3.67  ok
+BT=64 BS=64 float32  all channels g=-1.5                  err   0.00194  max|ref|   3.67  ok
+BT=64 BS=64 float32  all channels g=-2.0                  err   0.00194  max|ref|   3.67  ok
+BT=64 BS=64 float32  all channels g=-4.0                  err   0.00194  max|ref|   3.67  ok
+BT=64 BS=64 float32  4 of 64 channels g=-3, rest -0.01    err   0.00255  max|ref|   3.67  ok
+BT=64 BS=64 float32  g = logsigmoid(2*randn - 1)          err   0.00194  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 all channels g=-0.5                  err   0.00926  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 all channels g=-1.0                  err   0.00941  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 all channels g=-1.5                  err    0.0129  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 all channels g=-2.0                  err    0.0088  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 all channels g=-4.0                  err    0.0113  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 4 of 64 channels g=-3, rest -0.01    err    0.0113  max|ref|   3.67  ok
+BT=64 BS=64 bfloat16 g = logsigmoid(2*randn - 1)          err    0.0115  max|ref|   3.67  ok
+autotuned  float32  all channels g=-0.5                  err   0.00215  max|ref|   3.67  ok
+autotuned  float32  all channels g=-1.0                  err   0.00214  max|ref|   3.67  ok
+autotuned  float32  all channels g=-1.5                  err   0.00216  max|ref|   3.67  ok
+autotuned  float32  all channels g=-2.0                  err   0.00215  max|ref|   3.67  ok
+autotuned  float32  all channels g=-4.0                  err   0.00194  max|ref|   3.67  ok
+autotuned  float32  4 of 64 channels g=-3, rest -0.01    err   0.00255  max|ref|   3.67  ok
+autotuned  float32  g = logsigmoid(2*randn - 1)          err   0.00194  max|ref|   3.67  ok
+autotuned  bfloat16 all channels g=-0.5                  err   0.00926  max|ref|   3.67  ok
+autotuned  bfloat16 all channels g=-1.0                  err   0.00941  max|ref|   3.67  ok
+autotuned  bfloat16 all channels g=-1.5                  err    0.0129  max|ref|   3.67  ok
+autotuned  bfloat16 all channels g=-2.0                  err    0.0088  max|ref|   3.67  ok
+autotuned  bfloat16 all channels g=-4.0                  err    0.0113  max|ref|   3.67  ok
+autotuned  bfloat16 4 of 64 channels g=-3, rest -0.01    err    0.0113  max|ref|   3.67  ok
+autotuned  bfloat16 g = logsigmoid(2*randn - 1)          err    0.0117  max|ref|   3.67  ok
+
+0 wrong cases

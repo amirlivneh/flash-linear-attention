@@ -1,0 +1,1 @@
+[["dense fwd, mild", 3208.284127301183], ["dense fwd, logsigmoid(2*randn-1)", 3176.3357334449643], ["dense fwd, strong g=-4", 3175.8903519051973], ["varlen fwd, mild", 3210.8897597102796], ["varlen fwd, strong g=-4", 3180.1075388173585], ["dense fwd+bwd, mild", 21750.82672966851]]
