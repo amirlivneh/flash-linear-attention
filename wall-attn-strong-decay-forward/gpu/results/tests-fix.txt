@@ -1,0 +1,190 @@
++ cd fla-fix
++ PYTHONPATH=/workspace/fla-fix
++ timeout 3600 python -m pytest -q tests/ops/test_wall_attn.py -p no:cacheprovider
+
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[None-B1-T48-H2-HQ4-K32-V16] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [  1%]
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[None-B2-T31-H1-HQ1-K24-V8] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [  2%]
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[None-B1-T31-H1-HQ2-K32-V128] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [  4%]
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[8-B1-T48-H2-HQ4-K32-V16] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [  5%]
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[8-B2-T31-H1-HQ1-K24-V8] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [  6%]
+tests/ops/test_wall_attn.py::test_parallel_matches_reference[8-B1-T31-H1-HQ2-K32-V128] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [  8%]
+tests/ops/test_wall_attn.py::test_parallel_gqa_matches_reference 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [  9%]
+tests/ops/test_wall_attn.py::test_parallel_varlen_matches_reference 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 11%]
+tests/ops/test_wall_attn.py::test_parallel_sink_bias_matches_reference 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 12%]
+tests/ops/test_wall_attn.py::test_parallel_aggressive_gates_long_seq 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 13%]
+tests/ops/test_wall_attn.py::test_parallel_strong_decay_within_block[all_channels] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 15%]
+tests/ops/test_wall_attn.py::test_parallel_strong_decay_within_block[few_channels] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 16%]
+tests/ops/test_wall_attn.py::test_backward_matches_eager_reference[B1-T24-H2-HQ4-K16-V12] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 18%]
+tests/ops/test_wall_attn.py::test_backward_matches_eager_reference[B1-T64-H2-HQ2-K64-V128] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000002 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000002 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 19%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000003 ratio: 0.000001
+PASSED                                                                   [ 20%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004086 ratio: 0.001933
+PASSED                                                                   [ 22%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000003 ratio: 0.000001
+PASSED                                                                   [ 23%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004086 ratio: 0.001933
+PASSED                                                                   [ 25%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000004 ratio: 0.000001
+PASSED                                                                   [ 26%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.001933
+PASSED                                                                   [ 27%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000004 ratio: 0.000001
+PASSED                                                                   [ 29%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.001933
+PASSED                                                                   [ 30%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000005 ratio: 0.000001
+PASSED                                                                   [ 31%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004769 ratio: 0.001807
+PASSED                                                                   [ 33%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000005 ratio: 0.000001
+PASSED                                                                   [ 34%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004769 ratio: 0.001807
+PASSED                                                                   [ 36%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 37%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.002022
+PASSED                                                                   [ 38%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 40%]
+tests/ops/test_wall_attn.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.002022
+PASSED                                                                   [ 41%]
+tests/ops/test_wall_attn.py::test_backward_value_split_matches_single_tile 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dg diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32        dg_scalar diff: 0.000003 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32       dsink_bias diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 43%]
+tests/ops/test_wall_attn.py::test_dg_nonzero_after_backward PASSED       [ 44%]
+tests/ops/test_wall_attn.py::test_g_gradient_matches_finite_differences 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32               dg diff: 0.000046 ratio: 0.000249
+PASSED                                                                   [ 45%]
+tests/ops/test_wall_attn.py::test_scalar_gate_matches_reference[B1-T48-H2-HQ4-K32-V16] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 47%]
+tests/ops/test_wall_attn.py::test_scalar_gate_matches_reference[B2-T31-H1-HQ1-K24-V8] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 48%]
+tests/ops/test_wall_attn.py::test_scalar_gate_gradient_finite_differences 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32        dg_scalar diff: 0.000036 ratio: 0.000046
+PASSED                                                                   [ 50%]
+tests/ops/test_wall_attn.py::test_decode_matches_training_forward[B1-T256-Tq1-H4-HQ4-K64-V64-C64-WNone-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000000 ratio: 0.000000
+PASSED                                                                   [ 51%]
+tests/ops/test_wall_attn.py::test_decode_matches_training_forward[B1-T256-Tq1-H4-HQ4-K64-V64-C64-WNone-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000977 ratio: 0.002341
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000977 ratio: 0.002727
+PASSED                                                                   [ 52%]
+tests/ops/test_wall_attn.py::test_decode_matches_training_forward[B1-T256-Tq1-H2-HQ8-K64-V64-C64-WNone-dtype0] 

@@ -1,0 +1,237 @@
++ cd fla-main
++ PYTHONPATH=/workspace/fla-main
++ timeout 1800 python -m pytest -q tests/ops/test_wall_attn_newtest.py -k strong_decay -p no:cacheprovider
+
+tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[all_channels] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.617768 ratio: 0.135035
+FAILED                                                                   [  5%]
+tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[few_channels] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.217644 ratio: 0.030966
+FAILED                                                                   [ 11%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000003 ratio: 0.000001
+PASSED                                                                   [ 16%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004086 ratio: 0.001933
+PASSED                                                                   [ 22%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000003 ratio: 0.000001
+PASSED                                                                   [ 27%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[aligned-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004086 ratio: 0.001933
+PASSED                                                                   [ 33%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000004 ratio: 0.000001
+PASSED                                                                   [ 38%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.001933
+PASSED                                                                   [ 44%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000004 ratio: 0.000001
+PASSED                                                                   [ 50%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[dense_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.001933
+PASSED                                                                   [ 55%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000005 ratio: 0.000001
+PASSED                                                                   [ 61%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004769 ratio: 0.001807
+PASSED                                                                   [ 66%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000001 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000005 ratio: 0.000001
+PASSED                                                                   [ 72%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[packed_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004769 ratio: 0.001807
+PASSED                                                                   [ 77%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_fp32-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 83%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_fp32-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.002022
+PASSED                                                                   [ 88%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_bf16-dtype0] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dq diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dk diff: 0.000000 ratio: 0.000000
+INFO     fla.utils.testing:testing.py:32               dv diff: 0.000001 ratio: 0.000000
+PASSED                                                                   [ 94%]
+tests/ops/test_wall_attn_newtest.py::test_backward_dkv_partial_tail_strong_decay[windowed_tail-diag_bf16-dtype1] 
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.004085 ratio: 0.002022
+PASSED                                                                   [100%]
+
+=================================== FAILURES ===================================
+____________ test_parallel_strong_decay_within_block[all_channels] _____________
+
+decay = 'all_channels'
+
+    @pytest.mark.parametrize('decay', ['all_channels', 'few_channels'])
+    def test_parallel_strong_decay_within_block(decay):
+        """Decay of more than 110 doublings across one diagonal sub-block.
+    
+        The forward splits exp2(P_q - P_k) into a q factor and a k factor around a
+        per-sub-block reference. With strong decay those factors leave the fp32
+        range, so scores between nearby tokens must still match the reference.
+        """
+        dtype = torch.float32
+        B, T, H, HQ, K, V = 1, 160, 1, 1, 32, 32
+        torch.manual_seed(0)
+        q = torch.randn(B, T, HQ, K, device=device, dtype=dtype)
+        k = torch.randn(B, T, H, K, device=device, dtype=dtype)
+        v = torch.randn(B, T, H, V, device=device, dtype=dtype)
+        if decay == 'all_channels':
+            g = torch.full((B, T, HQ, K), -4.0, device=device, dtype=dtype)
+        else:
+            g = torch.full((B, T, HQ, K), -0.01, device=device, dtype=dtype)
+            g[..., :4] = -3.0
+        scale = K**-0.5
+    
+        ref = naive_wall_attn(q, k, v, g, scale=scale)
+        tri = parallel_wall_attn(q, k, v, g, scale=scale)
+>       assert_close(" o", ref, tri, RTOL_FWD)
+
+tests/ops/test_wall_attn_newtest.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prefix = ' o'
+ref = tensor([[[[ 2.5441, -0.7163, -0.4934,  ..., -0.6290, -0.6587,  2.0811]],
+
+         [[ 2.1752, -0.5833, -0.3993,  ..., ...-0.0845,  0.0443]],
+
+         [[-0.0437,  0.0340, -0.0081,  ..., -0.0764, -0.0852,  0.0370]]]],
+       device='cuda:0')
+tri = tensor([[[[ 2.5441e+00, -7.1635e-01, -4.9337e-01,  ..., -6.2899e-01,
+           -6.5868e-01,  2.0811e+00]],
+
+         ...  [[-4.0008e-02,  3.7138e-02, -8.4093e-03,  ..., -7.5571e-02,
+           -8.5789e-02,  3.3365e-02]]]], device='cuda:0')
+ratio = 0.005, warning = False, err_atol = 1e-06
+
+    def assert_close(prefix, ref, tri, ratio, warning=False, err_atol=1e-6):
+        abs_atol = get_abs_err(ref, tri)
+        error_rate = get_err_ratio(ref, tri)
+        msg = f"{prefix:>16} diff: {abs_atol:.6f} ratio: {error_rate:.6f}"
+        logger.info(msg)
+        if abs_atol <= err_atol:
+            return
+        assert not torch.isnan(ref).any(), f"{prefix}: NaN detected in ref"
+        assert not torch.isnan(tri).any(), f"{prefix}: NaN detected in tri"
+        if warning or (FLA_CI_ENV and (error_rate < 0.01 or abs_atol <= 0.3)):
+            if error_rate > ratio:
+                warnings.warn(msg)
+        else:
+>           assert error_rate < ratio, msg
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError:                o diff: 0.617768 ratio: 0.135035
+
+fla/utils/testing.py:41: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.617768 ratio: 0.135035
+____________ test_parallel_strong_decay_within_block[few_channels] _____________
+
+decay = 'few_channels'
+
+    @pytest.mark.parametrize('decay', ['all_channels', 'few_channels'])
+    def test_parallel_strong_decay_within_block(decay):
+        """Decay of more than 110 doublings across one diagonal sub-block.
+    
+        The forward splits exp2(P_q - P_k) into a q factor and a k factor around a
+        per-sub-block reference. With strong decay those factors leave the fp32
+        range, so scores between nearby tokens must still match the reference.
+        """
+        dtype = torch.float32
+        B, T, H, HQ, K, V = 1, 160, 1, 1, 32, 32
+        torch.manual_seed(0)
+        q = torch.randn(B, T, HQ, K, device=device, dtype=dtype)
+        k = torch.randn(B, T, H, K, device=device, dtype=dtype)
+        v = torch.randn(B, T, H, V, device=device, dtype=dtype)
+        if decay == 'all_channels':
+            g = torch.full((B, T, HQ, K), -4.0, device=device, dtype=dtype)
+        else:
+            g = torch.full((B, T, HQ, K), -0.01, device=device, dtype=dtype)
+            g[..., :4] = -3.0
+        scale = K**-0.5
+    
+        ref = naive_wall_attn(q, k, v, g, scale=scale)
+        tri = parallel_wall_attn(q, k, v, g, scale=scale)
+>       assert_close(" o", ref, tri, RTOL_FWD)
+
+tests/ops/test_wall_attn_newtest.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+prefix = ' o'
+ref = tensor([[[[ 2.5441e+00, -7.1635e-01, -4.9337e-01,  ..., -6.2899e-01,
+           -6.5868e-01,  2.0811e+00]],
+
+         ...  [[ 5.7253e-02, -1.4755e-02, -6.1436e-02,  ..., -8.3608e-02,
+           -8.1163e-02, -1.7464e-02]]]], device='cuda:0')
+tri = tensor([[[[ 2.5441e+00, -7.1635e-01, -4.9337e-01,  ..., -6.2899e-01,
+           -6.5868e-01,  2.0811e+00]],
+
+         ...  [[ 7.1893e-02, -9.7598e-04, -6.1508e-02,  ..., -7.9400e-02,
+           -8.3764e-02, -3.2644e-02]]]], device='cuda:0')
+ratio = 0.005, warning = False, err_atol = 1e-06
+
+    def assert_close(prefix, ref, tri, ratio, warning=False, err_atol=1e-6):
+        abs_atol = get_abs_err(ref, tri)
+        error_rate = get_err_ratio(ref, tri)
+        msg = f"{prefix:>16} diff: {abs_atol:.6f} ratio: {error_rate:.6f}"
+        logger.info(msg)
+        if abs_atol <= err_atol:
+            return
+        assert not torch.isnan(ref).any(), f"{prefix}: NaN detected in ref"
+        assert not torch.isnan(tri).any(), f"{prefix}: NaN detected in tri"
+        if warning or (FLA_CI_ENV and (error_rate < 0.01 or abs_atol <= 0.3)):
+            if error_rate > ratio:
+                warnings.warn(msg)
+        else:
+>           assert error_rate < ratio, msg
+                   ^^^^^^^^^^^^^^^^^^
+E           AssertionError:                o diff: 0.217644 ratio: 0.030966
+
+fla/utils/testing.py:41: AssertionError
+------------------------------ Captured log call -------------------------------
+INFO     fla.utils.testing:testing.py:32                o diff: 0.217644 ratio: 0.030966
+=========================== short test summary info ============================
+FAILED tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[all_channels]
+FAILED tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[few_channels]
+=========== 2 failed, 16 passed, 54 deselected in 617.44s (0:10:17) ============

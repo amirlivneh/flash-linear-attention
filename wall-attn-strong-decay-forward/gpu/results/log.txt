@@ -1,0 +1,73 @@
++ nvidia-smi --query-gpu=name,driver_version --format=csv
+name, driver_version
+NVIDIA H100 80GB HBM3, 595.112.07
++ python -c 'import torch, triton; print('\''torch'\'', torch.__version__, '\''triton'\'', triton.__version__)'
+torch 2.9.1+cu128 triton 3.5.1
++ tail -2
++ pip install -q einops transformers pytest
++ cd /workspace
++ RAW=https://raw.githubusercontent.com/amirlivneh/flash-linear-attention/primer-assets/wall-attn-strong-decay-forward/gpu
++ for f in bench.py wall_forward_repro.py
++ curl -sfL https://raw.githubusercontent.com/amirlivneh/flash-linear-attention/primer-assets/wall-attn-strong-decay-forward/gpu/bench.py -o bench.py
++ for f in bench.py wall_forward_repro.py
++ curl -sfL https://raw.githubusercontent.com/amirlivneh/flash-linear-attention/primer-assets/wall-attn-strong-decay-forward/gpu/wall_forward_repro.py -o wall_forward_repro.py
++ git clone -q --depth 1 -b main https://github.com/amirlivneh/flash-linear-attention fla-main
++ git clone -q --depth 1 -b fix-wall-attn-strong-decay-forward https://github.com/amirlivneh/flash-linear-attention fla-fix
++ git -C fla-main log --oneline -1
+b35672a [Fix] Guard all--inf vocab blocks in fused GRPO forward LSE (#2207)
++ git -C fla-fix log --oneline -1
+3492999 [Fix] Correct Wall attention forward under strong per-channel decay
++ cp fla-fix/tests/ops/test_wall_attn.py fla-main/tests/ops/test_wall_attn_newtest.py
++ echo '=== STEP repro main'
+=== STEP repro main
++ tail -3 out/repro-main.txt
+autotuned  bfloat16 g = logsigmoid(2*randn - 1)          err     0.443  max|ref|   3.67  WRONG
+
+21 wrong cases
++ echo '=== STEP repro fix'
+=== STEP repro fix
++ tail -3 out/repro-fix.txt
+autotuned  bfloat16 g = logsigmoid(2*randn - 1)          err    0.0117  max|ref|   3.67  ok
+
+0 wrong cases
++ echo '=== STEP newtest main'
+=== STEP newtest main
++ tail -5 out/newtest-main.txt
+INFO     fla.utils.testing:testing.py:32                o diff: 0.217644 ratio: 0.030966
+=========================== short test summary info ============================
+FAILED tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[all_channels]
+FAILED tests/ops/test_wall_attn_newtest.py::test_parallel_strong_decay_within_block[few_channels]
+=========== 2 failed, 16 passed, 54 deselected in 617.44s (0:10:17) ============
++ echo '=== STEP bench main'
+=== STEP bench main
++ tail -8
++ cat out/bench-main.txt
++ python /workspace/bench.py /workspace/out/bench-main.json
+Detected NVIDIA Hopper (sm90) with Triton 3.5.1. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+dense fwd, mild                                                  3208.3 us
+dense fwd, logsigmoid(2*randn-1)                                 3176.3 us
+dense fwd, strong g=-4                                           3175.9 us
+varlen fwd, mild                                                 3210.9 us
+varlen fwd, strong g=-4                                          3180.1 us
+dense fwd+bwd, mild                                             21750.8 us
++ echo '=== STEP bench fix'
+=== STEP bench fix
++ cat out/bench-fix.txt
++ tail -8
++ python /workspace/bench.py /workspace/out/bench-fix.json
+Detected NVIDIA Hopper (sm90) with Triton 3.5.1. Triton 3.9.0 or newer is recommended for Hopper and Blackwell. Please consider upgrading Triton.
+dense fwd, mild                                                  3456.8 us
+dense fwd, logsigmoid(2*randn-1)                                14514.9 us
+dense fwd, strong g=-4                                          14521.4 us
+varlen fwd, mild                                                 3504.9 us
+varlen fwd, strong g=-4                                         15120.9 us
+dense fwd+bwd, mild                                             21903.0 us
++ echo '=== STEP tests fix'
+=== STEP tests fix
++ tail -5 out/tests-fix.txt
+-------------------------------- live log call ---------------------------------
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000977 ratio: 0.002341
+INFO     fla.utils.testing:testing.py:32            o_dec diff: 0.000977 ratio: 0.002727
+PASSED                                                                   [ 52%]
+tests/ops/test_wall_attn.py::test_decode_matches_training_forward[B1-T256-Tq1-H2-HQ8-K64-V64-C64-WNone-dtype0] + echo '=== STEP tests main'
+=== STEP tests main
