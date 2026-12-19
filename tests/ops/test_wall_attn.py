@@ -138,6 +138,32 @@ def test_parallel_aggressive_gates_long_seq():
     assert_close(" o", ref, tri, RTOL_FWD)
 
 
+@pytest.mark.parametrize('decay', ['all_channels', 'few_channels'])
+def test_parallel_strong_decay_within_block(decay):
+    """Decay of more than 110 doublings across one diagonal sub-block.
+
+    The forward splits exp2(P_q - P_k) into a q factor and a k factor around a
+    per-sub-block reference. With strong decay those factors leave the fp32
+    range, so scores between nearby tokens must still match the reference.
+    """
+    dtype = torch.float32
+    B, T, H, HQ, K, V = 1, 160, 1, 1, 32, 32
+    torch.manual_seed(0)
+    q = torch.randn(B, T, HQ, K, device=device, dtype=dtype)
+    k = torch.randn(B, T, H, K, device=device, dtype=dtype)
+    v = torch.randn(B, T, H, V, device=device, dtype=dtype)
+    if decay == 'all_channels':
+        g = torch.full((B, T, HQ, K), -4.0, device=device, dtype=dtype)
+    else:
+        g = torch.full((B, T, HQ, K), -0.01, device=device, dtype=dtype)
+        g[..., :4] = -3.0
+    scale = K**-0.5
+
+    ref = naive_wall_attn(q, k, v, g, scale=scale)
+    tri = parallel_wall_attn(q, k, v, g, scale=scale)
+    assert_close(" o", ref, tri, RTOL_FWD)
+
+
 @pytest.mark.parametrize(
     ('B', 'T', 'H', 'HQ', 'K', 'V'),
     [

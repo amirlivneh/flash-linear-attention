@@ -102,6 +102,7 @@ def parallel_wall_attn_fwd_kernel(
     g_scalar_cumsum,
     sink_bias,
     lse,
+    flags,
     scale,
     cu_seqlens,
     chunk_indices,
@@ -122,6 +123,7 @@ def parallel_wall_attn_fwd_kernel(
     USE_WINDOW: tl.constexpr,
     IS_VARLEN: tl.constexpr,
     USE_SCALAR_G: tl.constexpr,
+    EXACT_DIAG: tl.constexpr,
 ):
     i_v, i_t = unflatten_program_id(tl.cdiv(V, BV))
     i_bh = tl.program_id(1).to(tl.int64)
@@ -145,6 +147,11 @@ def parallel_wall_attn_fwd_kernel(
     p_q = q + (bos * HQ + i_hq) * K + o_q[:, None] * (HQ*K) + o_d[None, :]
     p_o = o + (bos * HQ + i_hq) * V + o_q[:, None] * (HQ*V) + o_v[None, :]
     p_lse = lse + bos * HQ + i_hq + o_q * HQ
+    # One flag per 64-token row block: the diagonal scores of these rows need the exact pass.
+    p_flag = flags + ((bos + o_q) // 64) * HQ + i_hq
+    if EXACT_DIAG:
+        if tl.max(tl.load(p_flag, mask=m_q, other=0)) == 0:
+            return
 
     p_pq = g_cumsum + (bos * HQ + i_hq) * K + o_q[:, None] * (HQ*K) + o_d[None, :]
     o_r = i_t * BT + tl.arange(0, 1)
@@ -202,8 +209,11 @@ def parallel_wall_attn_fwd_kernel(
         b_o = b_o * b_r[:, None] + tl.dot(b_p.to(b_v.dtype), b_v)
         b_mp = b_m
 
-    for i_s in range(i_t * BT, min((i_t + 1) * BT, T), BS):
-        o_k = i_s + tl.arange(0, BS)
+    # The exact pass walks the diagonal in 16-key sub-blocks.
+    BSD: tl.constexpr = 16 if EXACT_DIAG else BS
+    b_bad = tl.full([], 0, tl.int32)
+    for i_s in range(i_t * BT, min((i_t + 1) * BT, T), BSD):
+        o_k = i_s + tl.arange(0, BSD)
         m_k = o_k < T
         p_k = k + (bos * H + i_h) * K + o_d[:, None] + o_k[None, :] * (H*K)
         p_v = v + (bos * H + i_h) * V + o_k[:, None] * (H*V) + o_v[None, :]
@@ -220,15 +230,36 @@ def parallel_wall_attn_fwd_kernel(
         b_v = tl.load(p_v, mask=m_k[:, None] & (o_v[None, :] < V), other=0.0)
         b_pk = tl.load(p_pk, mask=(o_d[:, None] < K) & m_k[None, :], other=0.0).to(tl.float32)
 
-        # k_til in local frame: exp2 bounded by BS positions <= 110 (fp32-safe with BK dot).
+        # k_til in the local frame grows as exp2(R_local - P_k), and q_til shrinks
+        # as exp2(P_q - R_local). The factorization is exact only while both fit
+        # in fp32: up to about 100 doublings of decay inside the sub-block. The
+        # exact pass uses 16-key sub-blocks, so it needs the slow path less often.
         b_exp_k = b_R_local_t - b_pk
-        b_exp_k = tl.where(b_exp_k > 110.0, tl.zeros_like(b_exp_k) + 110.0, b_exp_k)
-        b_k_til = b_k.to(tl.float32) * exp2(b_exp_k)
-
-        # q_til in local frame; clamp exp for Q before sub-block (masked by causality).
-        b_exp_q = tl.minimum(b_pq - b_R_local_bc, tl.zeros([BT, BK], dtype=tl.float32))
-        b_q_til_local = b_q.to(tl.float32) * exp2(b_exp_q)
-        b_s = tl.dot(b_q_til_local, b_k_til) * scale * RCP_LN2
+        if tl.max(b_exp_k) <= 100.0:
+            b_k_til = b_k.to(tl.float32) * exp2(b_exp_k)
+            # q_til in local frame; clamp exp for Q before sub-block (masked by causality).
+            b_exp_q = tl.minimum(b_pq - b_R_local_bc, tl.zeros([BT, BK], dtype=tl.float32))
+            b_q_til_local = b_q.to(tl.float32) * exp2(b_exp_q)
+            b_s = tl.dot(b_q_til_local, b_k_til)
+        elif EXACT_DIAG:
+            # Strong decay: the factors would overflow or flush to zero, so
+            # scores of nearby tokens would be wrong. Compute each key's column
+            # exactly with exp2(P_q - P_k) <= 1 instead (no tensor cores).
+            b_q_f = b_q.to(tl.float32)
+            b_s = tl.zeros([BT, BSD], dtype=tl.float32)
+            for j in range(0, BSD):
+                o_j = i_s + j
+                m_j = (o_d < K) & (o_j < T)
+                b_kj = tl.load(k + (bos * H + i_h) * K + o_j * (H*K) + o_d, mask=m_j, other=0.0).to(tl.float32)
+                b_pj = tl.load(g_cumsum + (bos * HQ + i_hq) * K + o_j * (HQ*K) + o_d, mask=m_j, other=0.0).to(tl.float32)
+                b_exp = tl.minimum(b_pq - b_pj[None, :], tl.zeros([BT, BK], dtype=tl.float32))
+                b_sj = tl.sum(b_q_f * b_kj[None, :] * exp2(b_exp), 1)
+                b_s = tl.where(o_k[None, :] == o_j, b_sj[:, None], b_s)
+        else:
+            # Leave this tile to the exact pass, which recomputes its rows.
+            b_s = tl.zeros([BT, BSD], dtype=tl.float32)
+            b_bad = tl.full([], 1, tl.int32)
+        b_s = b_s * scale * RCP_LN2
 
         if USE_SCALAR_G:
             b_ck = tl.load(g_scalar_cumsum + (bos + o_k) * HQ + i_hq, mask=m_k, other=0).to(tl.float32)
@@ -256,6 +287,8 @@ def parallel_wall_attn_fwd_kernel(
     tl.store(p_o, b_o.to(p_o.dtype.element_ty), mask=m_q[:, None] & (o_v[None, :] < V))
     if i_v == 0:
         tl.store(p_lse, b_m.to(p_lse.dtype.element_ty), mask=m_q)
+    if not EXACT_DIAG:
+        tl.store(p_flag, tl.full([BT], 1, tl.int32), mask=m_q & (b_bad > 0))
 
 
 @triton.autotune(
@@ -704,17 +737,20 @@ def parallel_wall_attn_fwd(
         NT = len(chunk_indices)
         o = torch.empty(B, T, HQ, V, dtype=v.dtype, device=q.device)
         lse = torch.empty(B, T, HQ, dtype=torch.float, device=q.device)
-        parallel_wall_attn_fwd_kernel.fn[(NV * NT, B * HQ)](
-            q=q, k=k, v=v, o=o,
-            g_cumsum=g_cumsum, g_scalar_cumsum=g_scalar_cumsum, sink_bias=sink_bias,
-            lse=lse, scale=scale, cu_seqlens=cu_seqlens, chunk_indices=chunk_indices,
-            B=B, T=T, T_BUCKET=1, W=window_size, H=H, HQ=HQ, G=G, K=K, V=V,
-            BT=BT, BS=BS, BK=BK, BV=BV, num_warps=num_warps, num_stages=num_stages,
-        )
+        flags = torch.zeros(triton.cdiv(B * T, 64), HQ, dtype=torch.int32, device=q.device)
+        for exact in (False, True):
+            parallel_wall_attn_fwd_kernel.fn[(NV * NT, B * HQ)](
+                q=q, k=k, v=v, o=o,
+                g_cumsum=g_cumsum, g_scalar_cumsum=g_scalar_cumsum, sink_bias=sink_bias,
+                lse=lse, flags=flags, scale=scale, cu_seqlens=cu_seqlens, chunk_indices=chunk_indices,
+                B=B, T=T, T_BUCKET=1, W=window_size, H=H, HQ=HQ, G=G, K=K, V=V,
+                BT=BT, BS=BS, BK=BK, BV=BV, EXACT_DIAG=exact, num_warps=num_warps, num_stages=num_stages,
+            )
         return o, lse
 
     o = torch.empty(B, T, HQ, V, dtype=v.dtype, device=q.device)
     lse = torch.empty(B, T, HQ, dtype=torch.float, device=q.device)
+    flags = torch.zeros(triton.cdiv(B * T, 64), HQ, dtype=torch.int32, device=q.device)
     # the bucket selects an autotune config; exact T remains the runtime loop bound
     T_BUCKET = triton.next_power_of_2(T)
 
@@ -729,6 +765,7 @@ def parallel_wall_attn_fwd(
         g_scalar_cumsum=g_scalar_cumsum,
         sink_bias=sink_bias,
         lse=lse,
+        flags=flags,
         scale=scale,
         cu_seqlens=cu_seqlens,
         chunk_indices=chunk_indices,
@@ -743,6 +780,15 @@ def parallel_wall_attn_fwd(
         V=V,
         BK=BK,
         BV=BV,
+        EXACT_DIAG=False,
+    )
+    # Second pass: recompute only the row blocks that the first pass flagged.
+    parallel_wall_attn_fwd_kernel.fn[(NV * triton.cdiv(T, 64), B * HQ)](
+        q=q, k=k, v=v, o=o,
+        g_cumsum=g_cumsum, g_scalar_cumsum=g_scalar_cumsum, sink_bias=sink_bias,
+        lse=lse, flags=flags, scale=scale, cu_seqlens=cu_seqlens, chunk_indices=chunk_indices,
+        B=B, T=T, T_BUCKET=T_BUCKET, W=window_size, H=H, HQ=HQ, G=G, K=K, V=V,
+        BT=64, BS=32, BK=BK, BV=BV, EXACT_DIAG=True, num_warps=4, num_stages=2,
     )
     return o, lse
 
